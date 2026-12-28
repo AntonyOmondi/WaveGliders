@@ -16,6 +16,8 @@ export default function Programmes() {
           <img
             src={person}
             alt="Wave Gliders coach with swimmers"
+            loading="lazy"
+            decoding="async"
             className="w-full h-80 sm:h-96 lg:h-[480px] object-cover object-top hover:scale-105 transition-transform duration-700"
           />
         </div>
