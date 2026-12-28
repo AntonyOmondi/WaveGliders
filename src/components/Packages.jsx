@@ -1,8 +1,9 @@
 import { Check, Info, MessageCircle, Sparkles, User, Users, Waves } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
+import { whatsappLink } from '../config/site';
 
-const WHATSAPP_URL = "https://wa.me/254726462641?text=Hi%20Wave%20Gliders%2C%20I%27d%20like%20to%20know%20more%20about%20your%20training%20packages.";
+const WHATSAPP_URL = whatsappLink("Hi Wave Gliders, I'd like to know more about your training packages.");
 
 const PACKAGES = [
   {
@@ -132,7 +133,9 @@ export default function Packages() {
                     <p className="mt-1 text-xs text-slate-300">{pkg.monthly.text}</p>
                   </div>
                   <a
-                    href="#join"
+                    href={whatsappLink(`Hi Wave Gliders, I'm interested in the "${pkg.title}" package.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mt-4 py-2.5 px-4 text-xs font-semibold rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-950/50 transition active:scale-95 flex items-center justify-center"
                   >
                     Choose This Package
