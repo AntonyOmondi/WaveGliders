@@ -22,7 +22,9 @@ export default function Ceo() {
             {/* Founder Image */}
             <img 
               src={founderImg} 
-              alt="Stephanie Ondieki - Founder & Head Coach" 
+              alt="Stephanie Joli Ondieki, Founder and Head Coach"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-700 ease-out"
             />
 
