@@ -1,0 +1,21 @@
+// Single source of truth for the club's contact details and links.
+// Update values here and every section of the site picks them up.
+
+export const EMAIL = "wavegliderskenya@gmail.com";
+
+export const PHONES = [
+  { display: "+254 726 462 641", tel: "+254726462641" },
+  { display: "+254 110 951 560", tel: "+254110951560" },
+];
+
+const WHATSAPP_NUMBER = "254726462641";
+
+export function whatsappLink(message = "Hi Wave Gliders, I'd like to know more about your swim programmes.") {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+// Only list accounts that actually exist - placeholder links hurt trust and SEO.
+export const SOCIALS = [
+  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/wavegliderskenya/" },
+  { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@wavegliderskenya" },
+];
