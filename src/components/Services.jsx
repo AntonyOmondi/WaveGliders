@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Clock, Info, Calendar, X, MessageCircle } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
+import { whatsappLink } from '../config/site';
 
 const SERVICES_DATA = [
   {
@@ -88,16 +89,46 @@ const SERVICES_DATA = [
   }
 ];
 
-const WHATSAPP_URL = "https://wa.me/254726462641?text=Hi%20Wave%20Gliders%2C%20I%27d%20like%20to%20know%20more%20about%20your%20swim%20programmes.";
+const bookingLink = (title) => whatsappLink(`Hi Wave Gliders, I'd like to book the "${title}" programme.`);
 
 export default function Services() {
   const [selected, setSelected] = useState(null);
+  const dialogRef = useRef(null);
+  const closeBtnRef = useRef(null);
 
+  // Accessible modal: focus the close button, trap Tab inside the dialog,
+  // close on Escape, lock page scroll, and return focus to the trigger on close.
   useEffect(() => {
     if (!selected) return;
-    const onKey = (e) => e.key === 'Escape' && setSelected(null);
+    const trigger = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setSelected(null);
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll('a[href], button:not([disabled])');
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      trigger?.focus?.();
+    };
   }, [selected]);
 
   return (
@@ -115,8 +146,9 @@ export default function Services() {
               <div className="relative h-52 overflow-hidden bg-slate-800">
                 <img
                   src={service.image}
-                  alt={service.title}
+                  alt=""
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
@@ -137,7 +169,7 @@ export default function Services() {
                         <span className="text-2xl font-extrabold text-white">{service.price}</span>
                       </>
                     ) : (
-                      <span className="text-base font-bold text-white">Ask for rates</span>
+                      <span className="text-base font-bold text-white">Price on request</span>
                     )}
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-slate-300 bg-white/5 px-2.5 py-1.5 rounded-lg border border-white/10">
@@ -148,14 +180,18 @@ export default function Services() {
 
                 <div className="grid grid-cols-2 gap-3 mt-auto pt-6">
                   <button
+                    type="button"
                     onClick={() => setSelected(service)}
+                    aria-haspopup="dialog"
                     className="cursor-pointer py-2.5 px-4 text-xs font-semibold rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/10 transition active:scale-95 flex items-center justify-center gap-1.5"
                   >
                     <Info className="w-3.5 h-3.5" />
                     View Details
                   </button>
                   <a
-                    href="#join"
+                    href={bookingLink(service.title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="py-2.5 px-4 text-xs font-semibold rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-950/50 transition active:scale-95 flex items-center justify-center gap-1.5"
                   >
                     <Calendar className="w-3.5 h-3.5" />
@@ -169,7 +205,7 @@ export default function Services() {
       </div>
 
       <a
-        href={WHATSAPP_URL}
+        href={whatsappLink()}
         target="_blank"
         rel="noopener noreferrer"
         className="max-w-2xl mx-auto mt-10 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500/10 border border-emerald-400/40 text-sm sm:text-base font-medium text-white text-center hover:bg-emerald-500/20 transition"
@@ -189,23 +225,26 @@ export default function Services() {
         <div
           className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
           onClick={() => setSelected(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={selected.title}
         >
           <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="programme-dialog-title"
             className="relative bg-slate-900 border border-white/10 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              ref={closeBtnRef}
+              type="button"
               onClick={() => setSelected(null)}
-              aria-label="Close"
+              aria-label="Close details"
               className="absolute top-4 right-4 text-slate-400 hover:text-white cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
             <span className="text-xs font-semibold text-orange-300">{selected.badge}</span>
-            <h3 className="text-xl font-bold text-white mt-1 pr-6">{selected.title}</h3>
+            <h3 id="programme-dialog-title" className="text-xl font-bold text-white mt-1 pr-6">{selected.title}</h3>
 
             <p className="text-sm text-slate-300 mt-4 leading-relaxed">{selected.overview}</p>
 
@@ -223,7 +262,7 @@ export default function Services() {
               <div>
                 <span className="text-slate-400">{selected.feeLabel || "Fee"}: </span>
                 <span className="font-bold text-white">
-                  {selected.price ? `${selected.currency} ${selected.price}` : "Ksh. \u2026"}
+                  {selected.price ? `${selected.currency} ${selected.price}` : "Price on request"}
                   {selected.price && selected.duration === "Per Month" ? " per month" : ""}
                 </span>
                 <span className="text-slate-300"> ({selected.feeNote})</span>
@@ -235,8 +274,9 @@ export default function Services() {
             </div>
 
             <a
-              href="#join"
-              onClick={() => setSelected(null)}
+              href={bookingLink(selected.title)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="block text-center py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white"
             >
               {selected.cta}
