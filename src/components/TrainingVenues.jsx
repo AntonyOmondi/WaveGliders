@@ -60,8 +60,9 @@ export default function TrainingVenues() {
               >
                 <img
                   src={venue.imageUrl}
-                  alt={venue.name}
+                  alt={`${venue.name} pool, ${venue.location}`}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
@@ -96,6 +97,7 @@ export default function TrainingVenues() {
                   className="mt-auto flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-sm font-semibold py-2.5 px-4 rounded-xl shadow-lg shadow-cyan-950/50 transition"
                 >
                   Get Directions <ExternalLink className="w-4 h-4" />
+                  <span className="sr-only">to {venue.name} (opens in a new tab)</span>
                 </a>
               </div>
             </article>
