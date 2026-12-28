@@ -1,9 +1,10 @@
-import { ShieldCheck, Trophy, Users, Sparkles, Target, Eye, Waves, GraduationCap, Mail, Phone, Globe } from 'lucide-react';
+import { ShieldCheck, Trophy, Users, Sparkles, Target, Eye, Waves, GraduationCap, Mail, Phone, MessageCircle } from 'lucide-react';
 import facility from '../assets/facility.jpg';
 import swimmingImg from '../assets/swimming-bg.jpg';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
 import Ceo from './Ceo';
+import { EMAIL, PHONES, whatsappLink } from '../config/site';
 
 const card = "bg-white/5 backdrop-blur-md rounded-2xl border border-white/10";
 
@@ -26,9 +27,9 @@ const FACILITIES = [
 ];
 
 const CONTACTS = [
-  { icon: Mail, label: "Email", value: "wavegliderkenya@gmail.com" },
-  { icon: Phone, label: "Phone / WhatsApp / SMS", value: "+254 726 462 641 | +254 110 951 560" },
-  { icon: Globe, label: "Website", value: "www.waveglidersswimclub.com" },
+  { icon: MessageCircle, label: "WhatsApp (fastest reply)", value: "Chat with us", href: whatsappLink(), external: true },
+  { icon: Phone, label: "Call / SMS", value: PHONES.map((p) => p.display).join(" | "), href: `tel:${PHONES[0].tel}` },
+  { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
 ];
 
 const iconColor = (accent) => (accent === "orange" ? "text-orange-300 bg-orange-400/10" : "text-cyan-300 bg-cyan-400/10");
@@ -47,7 +48,7 @@ export default function AboutUs() {
         <Reveal>
           <div className={`${card} p-6 sm:p-8 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center`}>
             <div className="overflow-hidden rounded-xl border border-white/10 shadow-xl">
-              <img src={swimmingImg} alt="Wave Gliders team" loading="lazy" className="w-full h-80 sm:h-96 object-cover object-top hover:scale-105 transition-transform duration-500" />
+              <img src={swimmingImg} alt="Wave Gliders swimmers training in the pool" loading="lazy" decoding="async" className="w-full h-80 sm:h-96 object-cover object-top hover:scale-105 transition-transform duration-500" />
             </div>
             <div className="space-y-5">
               <div className="border-l-4 border-orange-500 pl-4">
@@ -119,7 +120,7 @@ export default function AboutUs() {
             </div>
             <div className="grid lg:grid-cols-2 gap-8 items-center">
               <div className="overflow-hidden rounded-xl border border-white/10 shadow-xl">
-                <img src={facility} alt="Pool facility" loading="lazy" className="w-full h-72 sm:h-96 object-cover hover:scale-105 transition-transform duration-500" />
+                <img src={facility} alt="Swimming pool at one of our training venues" loading="lazy" decoding="async" className="w-full h-72 sm:h-96 object-cover hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="space-y-3.5">
                 {FACILITIES.map(({ icon: Icon, title, text }) => (
@@ -142,14 +143,19 @@ export default function AboutUs() {
             <h3 className="text-2xl sm:text-3xl font-bold text-white">Join the Club</h3>
             <p className="text-slate-400 mt-2 mb-8">Get in touch to book a programme or ask any question.</p>
             <div className="grid sm:grid-cols-3 gap-4 text-left">
-              {CONTACTS.map(({ icon: Icon, label, value }) => (
-                <div key={label} className="bg-slate-900/60 p-4 rounded-xl border border-white/10 flex items-start gap-3">
+              {CONTACTS.map(({ icon: Icon, label, value, href, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="bg-slate-900/60 p-4 rounded-xl border border-white/10 flex items-start gap-3 hover:border-cyan-400/50 hover:bg-slate-900 transition"
+                >
                   <Icon className="w-5 h-5 text-cyan-300 shrink-0 mt-0.5" />
                   <div className="min-w-0">
                     <p className="text-xs text-slate-400">{label}</p>
                     <p className="text-sm font-semibold text-white break-words">{value}</p>
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </div>
