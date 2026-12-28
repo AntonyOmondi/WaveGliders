@@ -8,9 +8,11 @@ export default function HomePage() {
       id="home"
       className="relative min-h-screen flex items-center justify-center overflow-hidden px-6 pt-28 pb-20"
     >
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${bgImage})` }}
+      <img
+        src={bgImage}
+        alt=""
+        fetchPriority="high"
+        className="absolute inset-0 w-full h-full object-cover object-center"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/50 to-slate-950" />
       <div className="absolute top-1/4 -left-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
@@ -58,7 +60,7 @@ export default function HomePage() {
         </div>
       </motion.div>
 
-      <a href="#programmes" aria-label="Scroll down" className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 animate-bounce">
+      <a href="#programmes" aria-label="Scroll to next section" className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 animate-bounce">
         <ChevronDown className="w-7 h-7" />
       </a>
     </section>
