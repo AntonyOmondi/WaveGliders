@@ -46,7 +46,7 @@ The site is set up for [Cloudflare Pages](https://pages.cloudflare.com). Connect
 
 | Setting           | Value                      |
 | ----------------- | -------------------------- |
-| Production branch | `develop`                  |
+| Production branch | `main`                     |
 | Build command     | `npm run build`            |
 | Output directory  | `dist`                     |
 | Node version      | 20.19+ (set by `.nvmrc`)   |
