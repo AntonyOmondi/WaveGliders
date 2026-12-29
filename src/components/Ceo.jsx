@@ -48,11 +48,11 @@ export default function Ceo() {
                 Stephanie Joli Ondieki
               </h3>
               <p className="text-sm font-semibold text-cyan-400 flex items-center gap-2">
-                Founder & High-Performance Head Coach
+                Founder & World Aquatics-Trained High-Performance Head Coach
               </p>
               <div className="flex flex-wrap gap-2 pt-2">
                 <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1.5">
-                  <Trophy className="w-3 h-3 text-orange-400" /> High Performance
+                  <Trophy className="w-3 h-3 text-orange-400" /> World Aquatics High-Performance
                 </span>
                 <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1.5">
                   <Palette className="w-3 h-3 text-cyan-400" /> Fine Artist
@@ -71,7 +71,7 @@ export default function Ceo() {
               </h4>
               
               <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
-                As a <strong className="font-semibold text-white">High-Performance Swim Coach</strong>, my world revolves around technical excellence, split times, and long-term athlete development. But what truly sets my coaching apart is my background as a <strong className="font-semibold text-white">Fine Artist</strong>.
+                As a <strong className="font-semibold text-white">World Aquatics-trained High-Performance Swim Coach</strong>, my world revolves around technical excellence, split times, and long-term athlete development. But what truly sets my coaching apart is my background as a <strong className="font-semibold text-white">Fine Artist</strong>.
               </p>
 
               <div className="bg-slate-950/60 p-4 sm:p-5 rounded-xl border border-slate-800/80 relative">
