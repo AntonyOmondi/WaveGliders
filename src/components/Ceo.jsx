@@ -25,7 +25,7 @@ export default function Ceo() {
               alt="Stephanie Joli Ondieki, Founder and Head Coach"
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+              className="relative w-full h-[420px] lg:absolute lg:inset-0 lg:h-full object-contain object-center group-hover:scale-105 transition-transform duration-700 ease-out"
             />
 
             {/* Gradient Overlays for Readability */}
