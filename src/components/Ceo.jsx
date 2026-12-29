@@ -71,7 +71,7 @@ export default function Ceo() {
               </h4>
               
               <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
-                As a <strong className="font-semibold text-white">World Aquatics-trained High-Performance Swim Coach</strong>, my world revolves around technical excellence, split times, and long-term athlete development. But what truly sets my coaching apart is my background as a <strong className="font-semibold text-white">Fine Artist</strong>.
+                As a <strong className="font-semibold text-white">World Aquatics-Trained High-Performance Swim Coach</strong>, my world revolves around technical excellence, split times, and long-term athlete development. But what truly sets my coaching apart is my background as a <strong className="font-semibold text-white">Fine Artist</strong>.
               </p>
 
               <div className="bg-slate-950/60 p-4 sm:p-5 rounded-xl border border-slate-800/80 relative">
