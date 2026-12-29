@@ -1,67 +1,13 @@
-import { Check, Info, MessageCircle, Sparkles, User, Users, Waves } from 'lucide-react';
+import { Check, Info, MessageCircle, Sparkles } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
 import { whatsappLink } from '../config/site';
+import { PACKAGES } from '../config/packages';
+import { packageKey } from '../config/booking';
 
 const WHATSAPP_URL = whatsappLink("Hi Wave Gliders, I'd like to know more about your training packages.");
 
-const PACKAGES = [
-  {
-    id: 1,
-    icon: User,
-    badge: "Adults · 1-on-1",
-    title: "Adult Individual Coaching",
-    description: "Personalized sessions tailored to your goals, pace, and ability — perfect for adults who want focused, high-impact training.",
-    options: [
-      { label: "Single Session", price: "2,000", note: "Ideal for trial or tune-up sessions." },
-      { label: "4-Session Pack", price: "7,000", note: "Build consistency, improve technique, and gain confidence." },
-      { label: "15-Session Pack", price: "20,000", note: "Our best value — long-term progress and noticeable transformation.", best: true }
-    ],
-    perks: [
-      "Learn to swim with confidence",
-      "Boost fitness through low-impact, full-body workouts",
-      "Better mobility, therapy, or mental clarity",
-      "Train smart for Masters competitions"
-    ],
-    monthly: { price: "15,000", unit: "month", text: "Prefer ongoing support and routine without counting sessions?" }
-  },
-  {
-    id: 2,
-    icon: Waves,
-    badge: "All Ages · 1-on-1",
-    title: "Individual Swimmer Packages",
-    description: "One-on-one coaching for every swimmer, from learn-to-swim to advanced competitive training.",
-    options: [
-      { label: "Single Session", price: "2,000" },
-      { label: "4 Sessions", price: "6,500" },
-      { label: "12 Sessions", price: "19,500" }
-    ],
-    perks: [
-      "Undivided coaching attention",
-      "Faster progress and better technique"
-    ],
-    monthly: { price: "15,000", unit: "month", text: "Monthly Unlimited Sessions — best value if you're serious about improving faster." }
-  },
-  {
-    id: 3,
-    icon: Users,
-    badge: "2+ Swimmers",
-    title: "Group Packages",
-    description: "Train with friends, siblings, or teammates and stay motivated together.",
-    options: [
-      { label: "Single Session", price: "1,500", unit: "person" },
-      { label: "4 Sessions", price: "5,000", unit: "person" },
-      { label: "9 Sessions", price: "10,000", unit: "person" },
-      { label: "12 Sessions", price: "13,500", unit: "person" }
-    ],
-    perks: [
-      "Perfect for consistent training and shared progress"
-    ],
-    monthly: { price: "15,000", unit: "person / month", text: "Monthly Unlimited Sessions for the whole crew." }
-  }
-];
-
-export default function Packages() {
+export default function Packages({ onBook }) {
   return (
     <section id="packages" className="scroll-mt-16 py-24 px-4 sm:px-8 lg:px-12 bg-gradient-to-b from-slate-950 via-blue-950/30 to-slate-950">
       <SectionHeader
@@ -132,14 +78,13 @@ export default function Packages() {
                     </p>
                     <p className="mt-1 text-xs text-slate-300">{pkg.monthly.text}</p>
                   </div>
-                  <a
-                    href={whatsappLink(`Hi Wave Gliders, I'm interested in the "${pkg.title}" package.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 py-2.5 px-4 text-xs font-semibold rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-950/50 transition active:scale-95 flex items-center justify-center"
+                  <button
+                    type="button"
+                    onClick={() => onBook({ selection: packageKey(pkg.id) })}
+                    className="cursor-pointer w-full mt-4 py-2.5 px-4 text-xs font-semibold rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-950/50 transition active:scale-95 flex items-center justify-center"
                   >
                     Choose This Package
-                  </a>
+                  </button>
                 </div>
               </article>
             </Reveal>
