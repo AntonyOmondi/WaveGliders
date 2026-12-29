@@ -1,5 +1,5 @@
 import { Award, Target, ShieldCheck } from 'lucide-react';
-import person from '../assets/coach.jpg';
+import person from '../assets/coach.webp';
 import Reveal from './Reveal';
 
 const FEATURES = [
