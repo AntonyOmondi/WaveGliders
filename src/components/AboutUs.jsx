@@ -11,7 +11,7 @@ const card = "bg-white/5 backdrop-blur-md rounded-2xl border border-white/10";
 
 const HIGHLIGHTS = [
   { icon: ShieldCheck, title: "Expert Coaches", text: "Certified professionals with 10+ years of active pool experience." },
-  { icon: Trophy, title: "Safety First Always", text: "Lifeguard-certified instructors adhering to international protocols." },
+  { icon: Trophy, title: "Safety First, Always", text: "Lifeguard-certified instructors adhering to international protocols." },
 ];
 
 const VALUES = [
@@ -22,7 +22,7 @@ const VALUES = [
 ];
 
 const FACILITIES = [
-  { icon: Waves, title: "Olympic-Sized Training Pools", text: "World standard 25-metre and 50-metre pools with separate lanes." },
+  { icon: Waves, title: "Olympic-Sized Training Pools", text: "World-standard 25-metre and 50-metre pools with separate lanes." },
   { icon: Waves, title: "Kids Training Pools", text: "Shallow pools designed specifically for children." },
   { icon: GraduationCap, title: "Classroom Facilities", text: "Theory classes and video analysis for stroke improvement." },
 ];
@@ -57,7 +57,7 @@ export default function AboutUs({ prefill }) {
                 <p className="text-sm text-slate-400">Empowering swimmers of all ages & skill levels</p>
               </div>
               <p className="text-slate-300 leading-relaxed font-light">
-                Wave Gliders Swim Club is a premier swimming academy for all ages-from young beginners to older adults. Whether you are learning to swim, building water safety and confidence, staying fit, recovering through hydrotherapy, or training for competion, we provide structured, supportive coaching tailored to your goals.
+                Wave Gliders Swim Club is a premier swimming academy for all ages—from young beginners to older adults. Whether you are learning to swim, building water safety and confidence, staying fit, recovering through hydrotherapy, or training for competition, we provide structured, supportive coaching tailored to your goals.
               </p>
               <div className="space-y-3">
                 {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
@@ -143,7 +143,7 @@ export default function AboutUs({ prefill }) {
           <div id="join" className={`${card} scroll-mt-24 border-t-4 border-t-orange-500 p-4 sm:p-10 text-center`}>
             <BookingForm prefill={prefill} />
             <h3 className="mt-12 pt-10 border-t border-white/10 text-xl sm:text-2xl font-bold text-white">Prefer to talk to us?</h3>
-            <p className="text-slate-400 mt-2 mb-6">Get in touch with any question.</p>
+            <p className="text-slate-400 mt-2 mb-6">Get in touch with any questions.</p>
             <div className="grid sm:grid-cols-2 gap-4 text-left">
               {CONTACTS.map(({ icon: Icon, label, value, href, external }) => (
                 <a
