@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import bgImage from "../assets/swimming-bg.jpg";
+import bgImage from "../assets/swimming-bg.webp";
 
 export default function HomePage() {
   return (
@@ -60,7 +60,7 @@ export default function HomePage() {
         </div>
       </motion.div>
 
-      <a href="#programmes" aria-label="Scroll to next section" className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 animate-bounce">
+      <a href="#quiz" aria-label="Scroll to next section" className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 animate-bounce">
         <ChevronDown className="w-7 h-7" />
       </a>
     </section>
