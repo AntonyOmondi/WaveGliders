@@ -15,6 +15,11 @@ html {
   outline-offset: 3px;
 }
 
+/* Headings and messages focused by script (for screen readers) aren't controls */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 body {
   @apply bg-slate-950 text-slate-100 font-sans antialiased;
 }
