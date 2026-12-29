@@ -57,7 +57,7 @@ export default function AboutUs({ prefill }) {
                 <p className="text-sm text-slate-400">Empowering swimmers of all ages & skill levels</p>
               </div>
               <p className="text-slate-300 leading-relaxed font-light">
-                Wave Gliders Swim Club is a premier swimming academy dedicated to enhancing aquatic skills, competitive technique, and confidence. We focus on developing competitive athletes while prioritising absolute water safety for every learner.
+                Wave Gliders Swim Club is a premier swimming academy for all ages-from young beginners to older adults. Whether you are learning to swim, building water safety and confidence, staying fit, recovering through hydrotherapy, or training for competion, we provide structured, supportive coaching tailored to your goals.
               </p>
               <div className="space-y-3">
                 {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
