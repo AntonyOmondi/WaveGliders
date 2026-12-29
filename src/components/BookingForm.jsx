@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Send } from 'lucide-react';
+import { Lock, RotateCcw, Send } from 'lucide-react';
 import { WEB3FORMS_KEY, whatsappLink } from '../config/site';
 import {
   AUDIENCES, LEVELS, SELECTION_GROUPS, VENUE_OPTIONS,
@@ -34,7 +34,7 @@ function Field({ label, optional, className = '', children }) {
 
 export default function BookingForm({ prefill }) {
   const [form, setForm] = useState(EMPTY);
-  const [quiz, setQuiz] = useState(null);
+  const [quiz, setQuiz] = useState(null); // when set, who/package are locked to the quiz result
   const [applied, setApplied] = useState(null);
   const [sent, setSent] = useState(null); // { whatsapp, mailto } of the last submission
   const [emailState, setEmailState] = useState(null);
@@ -65,9 +65,7 @@ export default function BookingForm({ prefill }) {
   }, [sent]);
 
   const onChange = (e) => {
-    const { name, value } = e.target;
-    if (name === 'selection') setQuiz(null); // the quiz result no longer describes their choice
-    update({ [name]: value });
+    update({ [e.target.name]: e.target.value });
   };
 
   const onSubmit = async (e) => {
@@ -100,20 +98,47 @@ export default function BookingForm({ prefill }) {
       </p>
 
       <div className="grid sm:grid-cols-2 gap-5">
-        <fieldset className="sm:col-span-2">
-          <legend className={labelText}>Who are we booking for?</legend>
-          <div className="mt-1.5 grid sm:grid-cols-3 gap-3">
-            {AUDIENCES.map((a) => (
-              <label
-                key={a.value}
-                className="cursor-pointer min-h-12 flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 border border-white/15 text-sm font-medium text-white has-checked:border-cyan-400 has-checked:bg-cyan-400/10 transition"
-              >
-                <input type="radio" name="audience" value={a.value} checked={form.audience === a.value} onChange={onChange} className="w-4 h-4 accent-cyan-400" />
-                {a.label}
-              </label>
-            ))}
+        {quiz ? (
+          <div className="sm:col-span-2 p-4 sm:p-5 rounded-xl bg-cyan-400/10 border border-cyan-400/30">
+            <p className="flex items-center gap-2 text-sm font-semibold text-cyan-200">
+              <Lock className="w-4 h-4 shrink-0" aria-hidden="true" /> Your quiz choices
+            </p>
+            <p className="mt-3 text-xl font-extrabold text-white">{selected.group} · {selected.label}</p>
+            <p className="text-lg font-bold text-cyan-300">{selected.price}</p>
+            <dl className="mt-3 space-y-1.5 text-sm">
+              {[
+                ['Booking for', AUDIENCES.find((a) => a.value === form.audience).label],
+                ['Main goal', quiz.goal],
+                ['How often', quiz.frequency],
+                ['Suggested programme', quiz.programme],
+              ].map(([term, value]) => (
+                <div key={term}>
+                  <dt className="inline text-slate-400">{term}: </dt>
+                  <dd className="inline text-slate-100">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-xs text-slate-400">Excludes pool entry fees.</p>
+            <a href="#quiz" className="mt-1 inline-flex items-center gap-1.5 min-h-11 text-sm text-cyan-300 underline underline-offset-4">
+              <RotateCcw className="w-4 h-4" aria-hidden="true" /> Retake the quiz
+            </a>
           </div>
-        </fieldset>
+        ) : (
+          <fieldset className="sm:col-span-2">
+            <legend className={labelText}>Who are we booking for?</legend>
+            <div className="mt-1.5 grid sm:grid-cols-3 gap-3">
+              {AUDIENCES.map((a) => (
+                <label
+                  key={a.value}
+                  className="cursor-pointer min-h-12 flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 border border-white/15 text-sm font-medium text-white has-checked:border-cyan-400 has-checked:bg-cyan-400/10 transition"
+                >
+                  <input type="radio" name="audience" value={a.value} checked={form.audience === a.value} onChange={onChange} className="w-4 h-4 accent-cyan-400" />
+                  {a.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
 
         <Field label={form.audience === 'group' ? "Swimmers' Full Names & Ages" : "Swimmer's Full Name & Age"} className={needsGuardian ? '' : 'sm:col-span-2'}>
           <input name="swimmer" value={form.swimmer} onChange={onChange} required maxLength={200} placeholder="e.g. Jane Wanjiru, 9" className={field} />
@@ -131,29 +156,30 @@ export default function BookingForm({ prefill }) {
           <input name="email" type="email" value={form.email} onChange={onChange} maxLength={150} autoComplete="email" className={field} />
         </Field>
 
-        <div className="sm:col-span-2">
-          <Field label="Programme / Package">
-            <select name="selection" value={form.selection} onChange={onChange} required className={field}>
-              <option value="">Select a programme or package</option>
-              {SELECTION_GROUPS.map((g) => (
-                <optgroup key={g.label} label={g.label}>
-                  {g.options.filter((o) => !(o.juniorOnly && form.audience === 'adult')).map((o) => (
-                    <option key={o.key} value={o.key}>{o.label} - {o.price}</option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </Field>
-          {selected && (
-            <div className="mt-3 p-4 rounded-xl bg-cyan-400/10 border border-cyan-400/30">
-              <p className="text-sm text-slate-300">{[selected.group, selected.label].filter(Boolean).join(' · ')}</p>
-              <p className="text-xl font-extrabold text-white">{selected.price}</p>
-              {quiz && <p className="mt-1 text-sm text-cyan-200">Suggested programme: {quiz.programme}</p>}
-              <p className="mt-1 text-xs text-slate-400">Excludes pool entry fees.</p>
-            </div>
-          )}
-          <a href="#packages" className="inline-block mt-2 py-2 text-sm text-cyan-300 underline underline-offset-4">Compare all package prices</a>
-        </div>
+        {!quiz && (
+          <div className="sm:col-span-2">
+            <Field label="Programme / Package">
+              <select name="selection" value={form.selection} onChange={onChange} required className={field}>
+                <option value="">Select a programme or package</option>
+                {SELECTION_GROUPS.map((g) => (
+                  <optgroup key={g.label} label={g.label}>
+                    {g.options.filter((o) => !(o.juniorOnly && form.audience === 'adult')).map((o) => (
+                      <option key={o.key} value={o.key}>{o.label} - {o.price}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </Field>
+            {selected && (
+              <div className="mt-3 p-4 rounded-xl bg-cyan-400/10 border border-cyan-400/30">
+                <p className="text-sm text-slate-300">{[selected.group, selected.label].filter(Boolean).join(' · ')}</p>
+                <p className="text-xl font-extrabold text-white">{selected.price}</p>
+                <p className="mt-1 text-xs text-slate-400">Excludes pool entry fees.</p>
+              </div>
+            )}
+            <a href="#packages" className="inline-block mt-2 py-2 text-sm text-cyan-300 underline underline-offset-4">Compare all package prices</a>
+          </div>
+        )}
 
         <Field label="Current Swimming Level">
           <select name="level" value={form.level} onChange={onChange} required className={field}>
