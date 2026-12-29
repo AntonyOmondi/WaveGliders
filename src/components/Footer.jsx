@@ -2,17 +2,11 @@ import { FaInstagram, FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaWhatsapp } from 
 import { FaTiktok } from "react-icons/fa6";
 import wvgsclogo from "../assets/wvgsclogo.png";
 import { EMAIL, PHONES, SOCIALS, whatsappLink } from "../config/site";
+import { HOUSE_CALL, VENUES, venueLabel } from "../config/venues";
 
 const linkClass = "inline-flex items-center justify-center gap-3 text-slate-300 hover:text-cyan-300 transition-colors";
 
 const SOCIAL_ICONS = { instagram: FaInstagram, tiktok: FaTiktok };
-
-const VENUE_LINKS = [
-  { name: "All Saints Primary School - Madaraka", href: "https://maps.app.goo.gl/PdiqrP4zagZxNSKy8" },
-  { name: "Public Service Club - Upper Hill", href: "https://maps.app.goo.gl/efqqcBBDkPDj2mwf9" },
-  { name: "Stedmark Gardens - Karen", href: "https://maps.app.goo.gl/WCaKtkjTeEeF8KHB9" },
-  { name: "Private Pools - House Calls" },
-];
 
 export default function Footer() {
   return (
@@ -59,15 +53,12 @@ export default function Footer() {
 
           <div className="space-y-4 flex flex-col items-center text-center">
             <h2 className="text-lg font-semibold">Training Venues</h2>
-            {VENUE_LINKS.map(({ name, href }) =>
-              href ? (
-                <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="block text-slate-300 hover:text-cyan-300 transition-colors">
-                  {name}
-                </a>
-              ) : (
-                <p key={name} className="text-slate-300">{name}</p>
-              )
-            )}
+            {VENUES.map((venue) => (
+              <a key={venue.id} href={venue.placeUrl} target="_blank" rel="noopener noreferrer" className="block text-slate-300 hover:text-cyan-300 transition-colors">
+                {venueLabel(venue)}
+              </a>
+            ))}
+            <p className="text-slate-300">{HOUSE_CALL}</p>
           </div>
         </div>
 
