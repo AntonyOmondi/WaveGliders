@@ -14,6 +14,12 @@ export function whatsappLink(message = "Hi Wave Gliders, I'd like to know more a
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+// Booking requests are emailed to the club through https://web3forms.com.
+// Create a free access key for the club's email there and paste it here (the key is
+// designed to be public). While it is empty, bookings go out by WhatsApp and the
+// visitor is offered a pre-filled email to send themselves.
+export const WEB3FORMS_KEY = "";
+
 // Only list accounts that actually exist - placeholder links hurt trust and SEO.
 export const SOCIALS = [
   { key: "instagram", label: "Instagram", href: "https://www.instagram.com/wavegliderskenya/" },
