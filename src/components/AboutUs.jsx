@@ -78,7 +78,7 @@ export default function AboutUs({ prefill }) {
         <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
           {[
             { icon: Target, title: "Our Mission", border: "border-t-cyan-400", color: "text-cyan-300", text: "At Wave Gliders, we train swimmers to move with the water, not fight against it. Our approach is rooted in building refined technique, body control, and smart racing. We believe that speed comes from skill, and every session is designed to develop swimmers who are technically strong, efficient, confident and race-smart." },
-            { icon: Eye, title: "Our Vision", border: "border-t-orange-500", color: "text-orange-300", text: "To become East Africa's leading swimming clubs by offering a clear, progressive development pathway-from Learn-to-Swim through to elite competition-empowering athletes and coaches to reach their full potential." },
+            { icon: Eye, title: "Our Vision", border: "border-t-orange-500", color: "text-orange-300", text: "To become one of East Africa's leading swimming clubs by offering a clear, progressive development pathway-from Learn-to-Swim through to elite competition-empowering athletes and coaches to reach their full potential." },
           ].map(({ icon: Icon, title, border, color, text }, i) => (
             <Reveal key={title} delay={i * 0.1}>
               <div className={`${card} ${border} border-t-4 h-full p-8 flex flex-col items-center text-center gap-4`}>
