@@ -38,18 +38,22 @@ The same email/phone also appear in `index.html` (structured data and the no-Jav
 
 Prices live in `src/config/programmes.js` and `src/config/packages.js`; the cards, quiz and booking form all read from them. The quiz questions and recommendations are in `src/config/booking.js`.
 
-Booking requests open a pre-filled WhatsApp message. To also email them to the club, create a free access key at https://web3forms.com for the club's address and set `WEB3FORMS_KEY` in `src/config/site.js`.
+Booking requests open a pre-filled WhatsApp message and are also emailed to the club through https://web3forms.com. The access key is `WEB3FORMS_KEY` in `src/config/site.js`; bookings go to the inbox it was registered with.
 
 ## Deployment
 
-Requires Node 20.19+ (see `.nvmrc`).
+The site is set up for [Cloudflare Pages](https://pages.cloudflare.com). Connect the GitHub repo with these settings, and every push to the production branch deploys automatically:
 
-| Setting          | Value           |
-| ---------------- | --------------- |
-| Build command    | `npm run build` |
-| Output directory | `dist`          |
+| Setting           | Value                      |
+| ----------------- | -------------------------- |
+| Production branch | `develop`                  |
+| Build command     | `npm run build`            |
+| Output directory  | `dist`                     |
+| Node version      | 20.19+ (set by `.nvmrc`)   |
 
-No host-specific config (security headers, caching) is included yet. Add it once the host is chosen.
+Add both `www.wavegliderskenya.com` and `wavegliderskenya.com` as custom domains, then redirect the second to `www`, which is the address used in the SEO tags.
+
+Security and caching headers live in `public/_headers`. If you add a third-party script, image, font or API (including Cloudflare Web Analytics), add its domain to the Content-Security-Policy there or browsers will block it. Hosts other than Cloudflare Pages and Netlify ignore this file, so set the same headers on the server instead.
 
 After going live:
 
