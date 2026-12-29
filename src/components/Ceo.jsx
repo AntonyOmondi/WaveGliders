@@ -52,7 +52,7 @@ export default function Ceo() {
               </p>
               <div className="flex flex-wrap gap-2 pt-2">
                 <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1.5">
-                  <Trophy className="w-3 h-3 text-orange-400" /> World Aquatics High-Performance
+                  <Trophy className="w-3 h-3 text-orange-400" /> World Aquatics-Trained High-Performance
                 </span>
                 <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700 flex items-center gap-1.5">
                   <Palette className="w-3 h-3 text-cyan-400" /> Fine Artist
