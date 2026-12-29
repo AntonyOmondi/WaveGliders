@@ -18,7 +18,7 @@ export function whatsappLink(message = "Hi Wave Gliders, I'd like to know more a
 // Create a free access key for the club's email there and paste it here (the key is
 // designed to be public). While it is empty, bookings go out by WhatsApp and the
 // visitor is offered a pre-filled email to send themselves.
-export const WEB3FORMS_KEY = "";
+export const WEB3FORMS_KEY = "ee3a6c81-4bb5-4164-a380-fb017d86c694";
 
 // Only list accounts that actually exist - placeholder links hurt trust and SEO.
 export const SOCIALS = [
