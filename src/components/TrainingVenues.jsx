@@ -1,42 +1,7 @@
-import psv from '../assets/psv.jpeg'
-import AllSaints from '../assets/AllSaints.jpeg'
-import Stedmark from '../assets/Stedmark.jpg'
 import { MapPin, Compass, ExternalLink } from 'lucide-react'
 import SectionHeader from './SectionHeader'
 import Reveal from './Reveal'
-
-const VENUES = [
-  {
-    id: 'madaraka',
-    name: 'All Saints Primary School',
-    location: 'Madaraka, Nairobi',
-    tag: 'Madaraka Venue',
-    description: 'Dedicated training facility equipped for stroke development, squad practice, and youth swimming sessions.',
-    directions: 'Located off Langata Road near Strathmore University. Turn onto Ole Sangale Road and follow signs towards All Saints Primary.',
-    googleMapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=All+Saints+Primary+School+Madaraka+Nairobi',
-    imageUrl: AllSaints,
-  },
-  {
-    id: 'upperhill',
-    name: 'Public Service Club',
-    location: 'Upper Hill, Nairobi',
-    tag: 'Upper Hill Venue',
-    description: 'Full-length pool facility ideal for adult lap swimming, technique refining, and structured club training.',
-    directions: 'Situated along Mara Road in Upper Hill, opposite the Japanese Embassy / Near KNH. Accessible via Kilimanjaro Avenue or Mara Road.',
-    googleMapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Public+Service+Club+Upper+Hill+Nairobi',
-    imageUrl: psv,
-  },
-  {
-    id: 'karen',
-    name: 'Stedmark Gardens',
-    location: 'Karen, Nairobi',
-    tag: 'Karen Venue',
-    description: 'Serene outdoor aquatic environment suited for beginner lessons, private coaching, and weekend training sessions.',
-    directions: 'Located along Mokoyeti Road East in Karen. Accessible via Langata Road or Karen Road, heading towards the Stedmark Gardens complex.',
-    googleMapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Stedmark+Gardens+Karen+Nairobi',
-    imageUrl: Stedmark,
-  },
-];
+import { VENUES } from '../config/venues'
 
 export default function TrainingVenues() {
   return (
