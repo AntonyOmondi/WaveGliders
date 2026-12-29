@@ -7,7 +7,7 @@ export const PACKAGES = [
     icon: User,
     badge: "Adults · 1-on-1",
     title: "Adult Individual Coaching",
-    description: "Personalized sessions tailored to your goals, pace, and ability — perfect for adults who want focused, high-impact training.",
+    description: "Personalised sessions tailored to your goals, pace, and ability — perfect for adults who want focused, high-impact training.",
     options: [
       { label: "Single Session", price: "2,000", note: "Ideal for trial or tune-up sessions." },
       { label: "4-Session Pack", price: "7,000", note: "Build consistency, improve technique, and gain confidence." },
