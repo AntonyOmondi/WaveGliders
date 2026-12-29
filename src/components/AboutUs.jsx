@@ -1,9 +1,10 @@
 import { ShieldCheck, Trophy, Users, Sparkles, Target, Eye, Waves, GraduationCap, Mail, Phone, MessageCircle } from 'lucide-react';
-import facility from '../assets/facility.jpg';
-import swimmingImg from '../assets/swimming-bg.jpg';
+import facility from '../assets/facility.webp';
+import swimmingImg from '../assets/swimming-bg.webp';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
 import Ceo from './Ceo';
+import BookingForm from './BookingForm';
 import { EMAIL, PHONES, whatsappLink } from '../config/site';
 
 const card = "bg-white/5 backdrop-blur-md rounded-2xl border border-white/10";
@@ -28,13 +29,13 @@ const FACILITIES = [
 
 const CONTACTS = [
   { icon: MessageCircle, label: "WhatsApp (fastest reply)", value: "Chat with us", href: whatsappLink(), external: true },
-  { icon: Phone, label: "Call / SMS", value: PHONES.map((p) => p.display).join(" | "), href: `tel:${PHONES[0].tel}` },
+  ...PHONES.map((p) => ({ icon: Phone, label: "Call", value: p.display, href: `tel:${p.tel}` })),
   { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
 ];
 
 const iconColor = (accent) => (accent === "orange" ? "text-orange-300 bg-orange-400/10" : "text-cyan-300 bg-cyan-400/10");
 
-export default function AboutUs() {
+export default function AboutUs({ prefill }) {
   return (
     <section id="about" className="scroll-mt-16 py-24 px-4 sm:px-8 lg:px-12 bg-gradient-to-b from-slate-950 via-cyan-950/30 to-slate-950">
       <div className="max-w-7xl mx-auto space-y-20">
@@ -139,13 +140,14 @@ export default function AboutUs() {
 
         {/* Contacts */}
         <Reveal>
-          <div id="join" className={`${card} scroll-mt-24 border-t-4 border-t-orange-500 p-6 sm:p-10 text-center`}>
-            <h3 className="text-2xl sm:text-3xl font-bold text-white">Join the Club</h3>
-            <p className="text-slate-400 mt-2 mb-8">Get in touch to book a programme or ask any question.</p>
-            <div className="grid sm:grid-cols-3 gap-4 text-left">
+          <div id="join" className={`${card} scroll-mt-24 border-t-4 border-t-orange-500 p-4 sm:p-10 text-center`}>
+            <BookingForm prefill={prefill} />
+            <h3 className="mt-12 pt-10 border-t border-white/10 text-xl sm:text-2xl font-bold text-white">Prefer to talk to us?</h3>
+            <p className="text-slate-400 mt-2 mb-6">Get in touch with any question.</p>
+            <div className="grid sm:grid-cols-2 gap-4 text-left">
               {CONTACTS.map(({ icon: Icon, label, value, href, external }) => (
                 <a
-                  key={label}
+                  key={href}
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="bg-slate-900/60 p-4 rounded-xl border border-white/10 flex items-start gap-3 hover:border-cyan-400/50 hover:bg-slate-900 transition"
